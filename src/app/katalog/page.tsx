@@ -24,7 +24,10 @@ export default function KatalogPage() {
               <div className="swatch" aria-hidden="true" />
               <h2>{t.name}</h2>
               <p className="muted">{t.description}</p>
-              <p className="big">{formatRupiah(t.price)}</p>
+              <p className="price">
+                <s className="muted">{formatRupiah(t.originalPrice)}</s>{" "}
+                <strong className="big">{formatRupiah(t.price)}</strong>
+              </p>
               {href ? (
                 <a className="btn primary" href={href} target="_blank" rel="noreferrer">
                   Pesan via WhatsApp
