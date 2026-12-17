@@ -13,5 +13,18 @@ services:
     volumes:
       - temuhari-data:/data
 
+  # Cloudflare Tunnel (opsional). Jalankan dengan:
+  #   docker compose --profile tunnel up -d
+  # Token diambil dari dashboard Cloudflare, lihat CLOUDFLARE.md.
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    profiles: ["tunnel"]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    depends_on:
+      - temuhari
+
 volumes:
   temuhari-data:
