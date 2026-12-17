@@ -315,6 +315,16 @@ th {
   margin-bottom: 16px;
 }
 
+.cover-preview {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin: 4px 0;
+}
+
 .to {
   margin: 8px 0 0;
 }

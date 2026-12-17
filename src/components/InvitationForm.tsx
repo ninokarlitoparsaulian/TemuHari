@@ -75,8 +75,23 @@ export function InvitationForm({ action, defaults = {}, submitLabel }: Props) {
           <textarea name="story" rows={3} defaultValue={v("story")} />
         </label>
         <label>
-          Link foto sampul
-          <input type="url" name="coverImageUrl" defaultValue={v("coverImageUrl")} placeholder="https://..." />
+          Foto sampul (JPG, PNG, atau WebP, maks 5 MB)
+          {v("coverImageUrl") && (
+            // Pratinjau dari URL yang sudah tersimpan; eslint tidak perlu next/image di sini.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={v("coverImageUrl")} alt="Foto sampul saat ini" className="cover-preview" />
+          )}
+          <input type="file" name="coverFile" accept="image/jpeg,image/png,image/webp" />
+        </label>
+        <label>
+          Atau tempel link foto (opsional)
+          <input
+            type="url"
+            name="coverImageUrl"
+            defaultValue={v("coverImageUrl").startsWith("/media/") ? "" : v("coverImageUrl")}
+            placeholder="https://..."
+          />
+          <span className="muted small">Kosongkan jika memakai foto yang diunggah. Foto unggahan dihapus bila diganti.</span>
         </label>
       </fieldset>
 

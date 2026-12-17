@@ -7,6 +7,7 @@ services:
     environment:
       # Menimpa DATABASE_URL di .env agar database selalu berada di volume.
       DATABASE_URL: file:/data/app.db
+      UPLOAD_DIR: /data/uploads
     ports:
       - "3000:3000"
     volumes:

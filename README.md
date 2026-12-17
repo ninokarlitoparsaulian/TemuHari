@@ -6,11 +6,12 @@ Undangan pernikahan digital yang sederhana: satu aplikasi Next.js, satu database
 
 - **Halaman undangan** di alamat sendiri, misalnya `/rina-dan-budi`.
 - **Nama tamu** lewat parameter URL: `/rina-dan-budi?to=Pak%20Hendra` menampilkan "Kepada Yth. Pak Hendra".
+- **Foto sampul** diunggah langsung dari panel admin (JPG, PNG, atau WebP, maks 5 MB). Isi sebenarnya diperiksa, bukan hanya ekstensinya.
 - **Konfirmasi kehadiran (RSVP)** dan **ucapan/doa** dari tamu.
 - **Admin** di `/admin`: buat, ubah, dan hapus undangan; lihat rekap RSVP dan ucapan.
 - Tidak perlu layanan lain (tanpa Postgres, Redis, atau MinIO).
 
-Batasan yang disengaja: foto memakai tautan URL (tidak ada upload), admin hanya satu password, dan aplikasi berjalan sebagai satu instance.
+Batasan yang disengaja: foto sampul hanya satu per undangan, admin hanya satu password, dan aplikasi berjalan sebagai satu instance.
 
 ## Deploy cepat dengan Docker (VPS)
 
@@ -35,7 +36,9 @@ docker compose up -d --build
 
 Aplikasi berjalan di port `3000`. Buka `http://IP-VPS:3000/admin` untuk mulai.
 
-Database tersimpan di volume Docker `temuhari-data`, jadi tetap ada saat container dibuat ulang.
+Database dan foto unggahan (`/data/uploads`) tersimpan di volume Docker `temuhari-data`, jadi tetap ada saat container dibuat ulang.
+
+Jika memakai reverse proxy, naikkan batas ukuran body. Contoh Nginx: `client_max_body_size 6m;`.
 
 ### Pasang domain dan HTTPS (disarankan)
 
@@ -95,6 +98,8 @@ src/app/admin/           panel admin (login, daftar, ubah, hapus)
 src/app/[slug]/          halaman undangan tamu + server action RSVP dan ucapan
 src/lib/auth.ts          login admin dengan cookie bertanda tangan HMAC
 src/lib/invitation.ts    validasi dan format tanggal
+src/lib/uploads.ts       simpan dan validasi foto sampul (cek magic bytes)
+src/app/media/[name]/    menyajikan foto unggahan
 Dockerfile, docker-compose.yml
 ```
 

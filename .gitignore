@@ -10,6 +10,9 @@ next-env.d.ts
 prisma/*.db
 prisma/*.db-journal
 
+# foto unggahan saat pengembangan lokal
+uploads/
+
 # env
 .env
 .env.*

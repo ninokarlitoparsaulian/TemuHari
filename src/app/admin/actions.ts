@@ -8,6 +8,7 @@ import { ADMIN_COOKIE, makeAdminToken, requireAdmin, safeEqual } from "@/lib/aut
 import { db } from "@/lib/db";
 import type { FormState } from "@/lib/form-state";
 import { readInvitationForm, validateInvitation } from "@/lib/invitation";
+import { removeCoverImage, saveCoverImage } from "@/lib/uploads";
 
 export async function loginAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const password = String(formData.get("password") ?? "");
@@ -33,6 +34,27 @@ export async function logoutAction(): Promise<void> {
   redirect("/admin/login");
 }
 
+// Foto baru (jika ada) diprioritaskan; jika tidak, pakai link URL dari form, atau foto lama bila link dikosongkan
+// tanpa perubahan. Tidak ada file baru dan link kosong berarti sampul dihapus.
+async function resolveCover(
+  formData: FormData,
+  urlValue: string,
+  previous: string | null,
+): Promise<{ url: string | null } | { error: string }> {
+  const file = formData.get("coverFile");
+  if (file instanceof File && file.size > 0) {
+    try {
+      return { url: await saveCoverImage(file) };
+    } catch (err) {
+      return { error: (err as Error).message };
+    }
+  }
+  if (urlValue) return { url: urlValue };
+  // Link kosong dan tidak ada foto baru: pertahankan foto lokal yang sudah ada.
+  if (previous?.startsWith("/media/")) return { url: previous };
+  return { url: null };
+}
+
 function toDbError(err: unknown): string {
   if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
     return "Slug sudah dipakai undangan lain. Pilih slug yang berbeda.";
@@ -47,10 +69,14 @@ export async function createInvitationAction(_prev: FormState, formData: FormDat
   if (error) return { error };
 
   let id: string;
+  const cover = await resolveCover(formData, input.coverImageUrl, null);
+  if ("error" in cover) return { error: cover.error };
+
   try {
-    const created = await db.invitation.create({ data: input });
+    const created = await db.invitation.create({ data: { ...input, coverImageUrl: cover.url } });
     id = created.id;
   } catch (err) {
+    await removeCoverImage(cover.url);
     return { error: toDbError(err) };
   }
 
@@ -64,10 +90,20 @@ export async function updateInvitationAction(id: string, _prev: FormState, formD
   const error = validateInvitation(input);
   if (error) return { error };
 
+  const existing = await db.invitation.findUnique({ where: { id }, select: { coverImageUrl: true } });
+  const cover = await resolveCover(formData, input.coverImageUrl, existing?.coverImageUrl ?? null);
+  if ("error" in cover) return { error: cover.error };
+
   try {
-    await db.invitation.update({ where: { id }, data: input });
+    await db.invitation.update({ where: { id }, data: { ...input, coverImageUrl: cover.url } });
   } catch (err) {
+    await removeCoverImage(cover.url);
     return { error: toDbError(err) };
+  }
+
+  // Foto lama dihapus hanya setelah data baru tersimpan.
+  if (existing?.coverImageUrl !== cover.url) {
+    await removeCoverImage(existing?.coverImageUrl);
   }
 
   revalidatePath("/admin");
@@ -77,7 +113,9 @@ export async function updateInvitationAction(id: string, _prev: FormState, formD
 
 export async function deleteInvitationAction(id: string): Promise<void> {
   await requireAdmin();
+  const existing = await db.invitation.findUnique({ where: { id }, select: { coverImageUrl: true } });
   await db.invitation.delete({ where: { id } });
+  await removeCoverImage(existing?.coverImageUrl);
   revalidatePath("/admin");
   redirect("/admin");
 }
