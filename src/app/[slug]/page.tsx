@@ -37,7 +37,7 @@ export default async function InvitationPage({ params, searchParams }: Props) {
   const mapsUrl = inv.mapsUrl || null;
 
   return (
-    <main className="invitation">
+    <main className={`invitation theme-${inv.theme}`}>
       <section className="hero">
         {inv.coverImageUrl && (
           // Foto dari URL eksternal, jadi tidak lewat optimasi next/image.

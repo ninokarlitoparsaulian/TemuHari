@@ -119,6 +119,7 @@ export default async function AdminInvitationPage({ params }: { params: Promise<
             mapsUrl: inv.mapsUrl ?? "",
             story: inv.story ?? "",
             coverImageUrl: inv.coverImageUrl ?? "",
+            theme: inv.theme,
           }}
         />
       </section>

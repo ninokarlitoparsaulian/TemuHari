@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { isUploadedCover } from "@/lib/cover";
+import { THEMES } from "@/lib/themes";
 import type { FormState } from "@/lib/form-state";
 import type { InvitationInput } from "@/lib/invitation";
 
@@ -60,6 +61,18 @@ export function InvitationForm({ action, defaults = {}, submitLabel }: Props) {
         <label>
           Nama orang tua
           <input name="brideParents" required defaultValue={v("brideParents")} placeholder="Bapak Z & Ibu W" />
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Tema</legend>
+        <label>
+          Pilih tema
+          <select name="theme" defaultValue={v("theme") || "klasik"}>
+            {THEMES.filter((t) => t.active).map((t) => (
+              <option key={t.id} value={t.id}>{t.name}</option>
+            ))}
+          </select>
         </label>
       </fieldset>
 

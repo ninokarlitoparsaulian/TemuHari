@@ -348,3 +348,79 @@ th {
     display: none;
   }
 }
+
+/* Tema undangan: hanya mengganti variabel warna dan font pada halaman yang memakainya. */
+.invitation,
+.catalog .theme-preview {
+  min-height: 100%;
+}
+
+.invitation {
+  background: var(--bg);
+  padding: 0 16px 64px;
+  margin: 0 auto;
+}
+
+.theme-modern {
+  --bg: #ffffff;
+  --card: #fafafa;
+  --ink: #111111;
+  --muted: #6b6b6b;
+  --accent: #111111;
+  --accent-ink: #ffffff;
+  --line: #e5e5e5;
+}
+
+.theme-modern h1,
+.theme-modern h2 {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.theme-floral {
+  --bg: #f4f7f2;
+  --card: #ffffff;
+  --ink: #33402f;
+  --muted: #6f7d66;
+  --accent: #6f8f6a;
+  --accent-ink: #ffffff;
+  --line: #d8e2d2;
+}
+
+.theme-floral .hero h1 {
+  font-family: "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+.theme-floral .eyebrow {
+  color: #6f8f6a;
+}
+
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.theme-preview {
+  background: var(--card);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.theme-preview h2 {
+  margin: 0;
+}
+
+.theme-preview .btn {
+  margin-top: auto;
+}
+
+.swatch {
+  height: 96px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--bg) 0 50%, var(--accent) 50% 100%);
+  border: 1px solid var(--line);
+}

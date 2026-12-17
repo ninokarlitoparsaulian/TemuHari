@@ -1,5 +1,7 @@
 // Validasi dan format data undangan. Dipakai bersama oleh form admin dan form tamu.
 
+import { THEMES } from "./themes";
+
 export const RESERVED_SLUGS = new Set([
   "admin",
   "api",
@@ -9,6 +11,7 @@ export const RESERVED_SLUGS = new Set([
   "favicon.ico",
   "robots.txt",
   "sitemap.xml",
+  "katalog",
 ]);
 
 export type InvitationInput = {
@@ -23,6 +26,7 @@ export type InvitationInput = {
   mapsUrl: string;
   story: string;
   coverImageUrl: string;
+  theme: string;
 };
 
 export function readInvitationForm(formData: FormData): InvitationInput {
@@ -39,6 +43,7 @@ export function readInvitationForm(formData: FormData): InvitationInput {
     mapsUrl: get("mapsUrl"),
     story: get("story"),
     coverImageUrl: get("coverImageUrl"),
+    theme: get("theme") || "klasik",
   };
 }
 
@@ -64,6 +69,9 @@ export function validateInvitation(input: InvitationInput): string | null {
   ];
   for (const [key, label] of required) {
     if (!input[key]) return `${label} wajib diisi.`;
+  }
+  if (!THEMES.some((t) => t.id === input.theme && t.active)) {
+    return "Tema tidak tersedia.";
   }
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(input.eventAt)) {
     return "Format tanggal acara tidak valid.";

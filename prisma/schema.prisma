@@ -21,6 +21,7 @@ model Invitation {
   mapsUrl       String?
   story         String?
   coverImageUrl String?
+  theme         String   @default("klasik")
   createdAt     DateTime @default(now())
   rsvps         Rsvp[]
   wishes        Wish[]
