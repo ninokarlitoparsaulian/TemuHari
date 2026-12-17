@@ -4,7 +4,9 @@
 export type Theme = {
   id: string;
   name: string;
+  style: string; // label singkat di kartu
   description: string;
+  image: string; // foto contoh untuk kartu katalog
   price: number; // harga diskon yang dibayar, dalam rupiah
   originalPrice: number; // harga coret (sebelum diskon), dalam rupiah
   active: boolean; // hanya tema aktif yang tampil di katalog dan bisa dipesan
@@ -20,7 +22,9 @@ export const THEMES: Theme[] = [
   {
     id: "klasik",
     name: "Klasik Emas",
+    style: "Klasik · Elegan",
     description: "Nuansa krem dan cokelat keemasan dengan huruf serif. Cocok untuk acara formal.",
+    image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85",
     price: PRICE,
     originalPrice: ORIGINAL_PRICE,
     active: true,
@@ -28,7 +32,9 @@ export const THEMES: Theme[] = [
   {
     id: "modern",
     name: "Modern Minimal",
+    style: "Modern · Clean",
     description: "Latar putih bersih dengan aksen hitam dan huruf tegas. Ringkas dan elegan.",
+    image: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=85",
     price: PRICE,
     originalPrice: ORIGINAL_PRICE,
     active: true,
@@ -36,7 +42,9 @@ export const THEMES: Theme[] = [
   {
     id: "floral",
     name: "Floral Sage",
+    style: "Botanical · Soft",
     description: "Nuansa hijau sage lembut dengan sentuhan bunga. Cocok untuk acara outdoor.",
+    image: "https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?auto=format&fit=crop&w=1000&q=85",
     price: PRICE,
     originalPrice: ORIGINAL_PRICE,
     active: true,
@@ -57,7 +65,7 @@ export function formatRupiah(value: number): string {
   return new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(value);
 }
 
-// Membuat link WhatsApp untuk memesan tema. Nomor diambil dari env atau nilai default di atas.
+// Link WhatsApp untuk memesan tema, berisi nama tema dan harga diskon.
 export function whatsappOrderUrl(theme: Theme): string | null {
   const number = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || DEFAULT_WHATSAPP_NUMBER).replace(/\D/g, "");
   if (!number) return null;
