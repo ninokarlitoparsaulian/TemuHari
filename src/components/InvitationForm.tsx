@@ -1,8 +1,10 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import type { FormState } from "@/lib/form-state";
 import type { InvitationInput } from "@/lib/invitation";
+
+const MAX_COVER_BYTES = 5 * 1024 * 1024;
 
 type Props = {
   action: (prev: FormState, formData: FormData) => Promise<FormState>;
@@ -12,7 +14,19 @@ type Props = {
 
 export function InvitationForm({ action, defaults = {}, submitLabel }: Props) {
   const [state, formAction, pending] = useActionState(action, null);
+  const [fileError, setFileError] = useState("");
   const v = (key: keyof InvitationInput) => defaults[key] ?? "";
+
+  // Cek ukuran di browser agar pengguna langsung tahu, sebelum data dikirim.
+  const checkFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file && file.size > MAX_COVER_BYTES) {
+      setFileError("Ukuran foto maksimal 5 MB. Pilih foto yang lebih kecil.");
+      e.target.value = "";
+    } else {
+      setFileError("");
+    }
+  };
 
   return (
     <form action={formAction} className="form-grid">
@@ -81,7 +95,8 @@ export function InvitationForm({ action, defaults = {}, submitLabel }: Props) {
             // eslint-disable-next-line @next/next/no-img-element
             <img src={v("coverImageUrl")} alt="Foto sampul saat ini" className="cover-preview" />
           )}
-          <input type="file" name="coverFile" accept="image/jpeg,image/png,image/webp" />
+          <input type="file" name="coverFile" accept="image/jpeg,image/png,image/webp" onChange={checkFile} />
+          {fileError && <span className="error small">{fileError}</span>}
         </label>
         <label>
           Atau tempel link foto (opsional)
