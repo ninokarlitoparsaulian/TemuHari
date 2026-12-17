@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Invitation {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  groomName     String
+  groomParents  String
+  brideName     String
+  brideParents  String
+  eventAt       String   // format datetime-local: YYYY-MM-DDTHH:mm (waktu lokal acara)
+  venue         String
+  address       String
+  mapsUrl       String?
+  story         String?
+  coverImageUrl String?
+  createdAt     DateTime @default(now())
+  rsvps         Rsvp[]
+  wishes        Wish[]
+}
+
+model Rsvp {
+  id           String     @id @default(cuid())
+  invitationId String
+  invitation   Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+  guestName    String
+  attending    Boolean
+  guestCount   Int
+  createdAt    DateTime   @default(now())
+
+  @@index([invitationId])
+}
+
+model Wish {
+  id           String     @id @default(cuid())
+  invitationId String
+  invitation   Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+  guestName    String
+  message      String
+  createdAt    DateTime   @default(now())
+
+  @@index([invitationId])
+}

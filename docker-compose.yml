@@ -1,0 +1,16 @@
+services:
+  temuhari:
+    build: .
+    image: temuhari:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # Menimpa DATABASE_URL di .env agar database selalu berada di volume.
+      DATABASE_URL: file:/data/app.db
+    ports:
+      - "3000:3000"
+    volumes:
+      - temuhari-data:/data
+
+volumes:
+  temuhari-data:
