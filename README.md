@@ -36,7 +36,7 @@ Undangan pernikahan digital: aplikasi Next.js dengan database Postgres dan penyi
    - **Project URL** untuk `SUPABASE_URL`.
    - **service_role** key untuk `SUPABASE_SERVICE_ROLE_KEY`. Ini rahasia: jangan dibagikan dan jangan diberi awalan `NEXT_PUBLIC_`.
 
-Tabel database dibuat otomatis saat deploy pertama (lihat langkah Vercel di bawah), jadi tidak perlu membuat tabel manual.
+Tabel database dibuat dari folder `prisma/migrations/` (`0001_init`). Migrasi ini sudah diterapkan ke project `temuhari`. Untuk perubahan skema di masa depan, terapkan migrasi baru lewat Supabase SQL Editor atau `npx prisma migrate deploy` dari komputer yang punya `DIRECT_URL`. Build Vercel sengaja tidak menjalankan migrasi.
 
 ## 2. Deploy ke Vercel
 
@@ -55,14 +55,14 @@ Tabel database dibuat otomatis saat deploy pertama (lihat langkah Vercel di bawa
    | `ADMIN_PASSWORD` | Password untuk masuk ke `/admin` |
    | `SESSION_SECRET` | String acak panjang. Buat dengan `openssl rand -hex 32` |
 
-5. Klik **Deploy**. Saat build, Vercel menjalankan `vercel-build`, yaitu membuat client Prisma, menerapkan migrasi ke Supabase, lalu membangun aplikasi.
+5. Klik **Deploy**. Build Vercel membuat client Prisma lalu membangun aplikasi.
 6. Buka `https://nama-proyek.vercel.app/admin` dan masuk dengan `ADMIN_PASSWORD`.
 
 Untuk domain sendiri, tambahkan lewat **Settings → Domains** di Vercel.
 
 ### Memperbarui aplikasi
 
-Setiap `git push` ke branch `main` akan men-deploy ulang otomatis. Migrasi baru ikut diterapkan saat build.
+Setiap `git push` ke branch `main` akan men-deploy ulang otomatis. Migrasi skema tidak dijalankan otomatis, lihat bagian Supabase di atas.
 
 ## Jalankan di komputer sendiri
 
