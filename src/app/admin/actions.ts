@@ -8,6 +8,7 @@ import { ADMIN_COOKIE, makeAdminToken, requireAdmin, safeEqual } from "@/lib/aut
 import { db } from "@/lib/db";
 import type { FormState } from "@/lib/form-state";
 import { readInvitationForm, validateInvitation } from "@/lib/invitation";
+import { isUploadedCover } from "@/lib/cover";
 import { removeCoverImage, saveCoverImage } from "@/lib/uploads";
 
 export async function loginAction(_prev: FormState, formData: FormData): Promise<FormState> {
@@ -50,8 +51,8 @@ async function resolveCover(
     }
   }
   if (urlValue) return { url: urlValue };
-  // Link kosong dan tidak ada foto baru: pertahankan foto lokal yang sudah ada.
-  if (previous?.startsWith("/media/")) return { url: previous };
+  // Link kosong dan tidak ada foto baru: pertahankan foto unggahan yang sudah ada.
+  if (isUploadedCover(previous)) return { url: previous };
   return { url: null };
 }
 

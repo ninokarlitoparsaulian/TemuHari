@@ -4,14 +4,8 @@ services:
     image: temuhari:latest
     restart: unless-stopped
     env_file: .env
-    environment:
-      # Menimpa DATABASE_URL di .env agar database selalu berada di volume.
-      DATABASE_URL: file:/data/app.db
-      UPLOAD_DIR: /data/uploads
     ports:
       - "3000:3000"
-    volumes:
-      - temuhari-data:/data
 
   # Cloudflare Tunnel (opsional). Jalankan dengan:
   #   docker compose --profile tunnel up -d
@@ -25,6 +19,3 @@ services:
       TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
     depends_on:
       - temuhari
-
-volumes:
-  temuhari-data:

@@ -1,10 +1,11 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { isUploadedCover } from "@/lib/cover";
 import type { FormState } from "@/lib/form-state";
 import type { InvitationInput } from "@/lib/invitation";
 
-const MAX_COVER_BYTES = 5 * 1024 * 1024;
+const MAX_COVER_BYTES = 4 * 1024 * 1024;
 
 type Props = {
   action: (prev: FormState, formData: FormData) => Promise<FormState>;
@@ -21,7 +22,7 @@ export function InvitationForm({ action, defaults = {}, submitLabel }: Props) {
   const checkFile = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file && file.size > MAX_COVER_BYTES) {
-      setFileError("Ukuran foto maksimal 5 MB. Pilih foto yang lebih kecil.");
+      setFileError("Ukuran foto maksimal 4 MB. Pilih foto yang lebih kecil.");
       e.target.value = "";
     } else {
       setFileError("");
@@ -89,7 +90,7 @@ export function InvitationForm({ action, defaults = {}, submitLabel }: Props) {
           <textarea name="story" rows={3} defaultValue={v("story")} />
         </label>
         <label>
-          Foto sampul (JPG, PNG, atau WebP, maks 5 MB)
+          Foto sampul (JPG, PNG, atau WebP, maks 4 MB)
           {v("coverImageUrl") && (
             // Pratinjau dari URL yang sudah tersimpan; eslint tidak perlu next/image di sini.
             // eslint-disable-next-line @next/next/no-img-element
@@ -103,7 +104,7 @@ export function InvitationForm({ action, defaults = {}, submitLabel }: Props) {
           <input
             type="url"
             name="coverImageUrl"
-            defaultValue={v("coverImageUrl").startsWith("/media/") ? "" : v("coverImageUrl")}
+            defaultValue={isUploadedCover(v("coverImageUrl")) ? "" : v("coverImageUrl")}
             placeholder="https://..."
           />
           <span className="muted small">Kosongkan jika memakai foto yang diunggah. Foto unggahan dihapus bila diganti.</span>

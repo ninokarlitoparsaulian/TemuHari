@@ -1,88 +1,91 @@
 # TemuHari
 
-Undangan pernikahan digital yang sederhana: satu aplikasi Next.js, satu database SQLite, dan satu perintah untuk menjalankannya.
+Undangan pernikahan digital: aplikasi Next.js dengan database Postgres dan penyimpanan foto di Supabase. Siap di-deploy ke Vercel.
 
 ## Fitur
 
 - **Halaman undangan** di alamat sendiri, misalnya `/rina-dan-budi`.
 - **Nama tamu** lewat parameter URL: `/rina-dan-budi?to=Pak%20Hendra` menampilkan "Kepada Yth. Pak Hendra".
-- **Foto sampul** diunggah langsung dari panel admin (JPG, PNG, atau WebP, maks 5 MB). Isi sebenarnya diperiksa, bukan hanya ekstensinya.
+- **Foto sampul** diunggah dari panel admin (JPG, PNG, atau WebP, maks 4 MB). Isi file diperiksa, bukan hanya ekstensinya.
 - **Konfirmasi kehadiran (RSVP)** dan **ucapan/doa** dari tamu.
 - **Admin** di `/admin`: buat, ubah, dan hapus undangan; lihat rekap RSVP dan ucapan.
-- Tidak perlu layanan lain (tanpa Postgres, Redis, atau MinIO).
 
-Batasan yang disengaja: foto sampul hanya satu per undangan, admin hanya satu password, dan aplikasi berjalan sebagai satu instance.
+## Layanan yang dipakai
 
-## Deploy cepat dengan Docker (VPS)
+| Bagian | Layanan | Catatan |
+| --- | --- | --- |
+| Aplikasi | Vercel (Hobby) | Build otomatis dari repo GitHub |
+| Database | Supabase Postgres | Free tier |
+| Foto sampul | Supabase Storage | Bucket publik `covers` |
 
-Yang dibutuhkan: VPS dengan Docker dan Docker Compose v2.
+## 1. Siapkan Supabase
 
-```bash
-git clone https://github.com/ninokarlitoparsaulian/temuhari.git
-cd temuhari
-cp .env.example .env
-```
+1. Buat project baru di https://supabase.com. Simpan password database.
+2. Buka **Connect** (tombol di atas dashboard) untuk mengambil dua string koneksi:
+   - **Transaction pooler** (port `6543`) untuk `DATABASE_URL`. Tambahkan `?pgbouncer=true` di akhir.
+   - **Session pooler** (port `5432`) untuk `DIRECT_URL`.
+3. Buat bucket untuk foto. Buka **SQL Editor**, lalu jalankan:
 
-Buka `.env` lalu isi:
+   ```sql
+   insert into storage.buckets (id, name, public)
+   values ('covers', 'covers', true)
+   on conflict (id) do nothing;
+   ```
 
-- `ADMIN_PASSWORD`: password untuk masuk ke `/admin`.
-- `SESSION_SECRET`: string acak panjang. Buat dengan `openssl rand -hex 32`.
+4. Buka **Project Settings → API**, dan salin:
+   - **Project URL** untuk `SUPABASE_URL`.
+   - **service_role** key untuk `SUPABASE_SERVICE_ROLE_KEY`. Ini rahasia: jangan dibagikan dan jangan diberi awalan `NEXT_PUBLIC_`.
 
-Jalankan:
+Tabel database dibuat otomatis saat deploy pertama (lihat langkah Vercel di bawah), jadi tidak perlu membuat tabel manual.
 
-```bash
-docker compose up -d --build
-```
+## 2. Deploy ke Vercel
 
-Aplikasi berjalan di port `3000`. Buka `http://IP-VPS:3000/admin` untuk mulai.
+1. Pastikan repo ini sudah ada di GitHub.
+2. Di https://vercel.com, pilih **Add New → Project**, lalu impor repo `TemuHari`.
+3. Framework akan terdeteksi sebagai Next.js. Biarkan pengaturan build default.
+4. Di **Environment Variables**, isi:
 
-Database dan foto unggahan (`/data/uploads`) tersimpan di volume Docker `temuhari-data`, jadi tetap ada saat container dibuat ulang.
+   | Nama | Isi |
+   | --- | --- |
+   | `DATABASE_URL` | Transaction pooler dari Supabase (port 6543, dengan `?pgbouncer=true`) |
+   | `DIRECT_URL` | Session pooler dari Supabase (port 5432) |
+   | `SUPABASE_URL` | Project URL |
+   | `SUPABASE_SERVICE_ROLE_KEY` | service_role key |
+   | `SUPABASE_STORAGE_BUCKET` | `covers` |
+   | `ADMIN_PASSWORD` | Password untuk masuk ke `/admin` |
+   | `SESSION_SECRET` | String acak panjang. Buat dengan `openssl rand -hex 32` |
 
-Jika memakai reverse proxy, naikkan batas ukuran body. Contoh Nginx: `client_max_body_size 6m;`.
+5. Klik **Deploy**. Saat build, Vercel menjalankan `vercel-build`, yaitu membuat client Prisma, menerapkan migrasi ke Supabase, lalu membangun aplikasi.
+6. Buka `https://nama-proyek.vercel.app/admin` dan masuk dengan `ADMIN_PASSWORD`.
 
-### Pasang domain dan HTTPS (disarankan)
-
-Gunakan reverse proxy. Contoh dengan Caddy (HTTPS otomatis):
-
-```caddy
-undangan.contoh.com {
-    reverse_proxy localhost:3000
-}
-```
-
-Setelah itu, buka `https://undangan.contoh.com/admin`.
+Untuk domain sendiri, tambahkan lewat **Settings → Domains** di Vercel.
 
 ### Memperbarui aplikasi
 
-```bash
-cd temuhari
-git pull --ff-only
-docker compose up -d --build
-```
+Setiap `git push` ke branch `main` akan men-deploy ulang otomatis. Migrasi baru ikut diterapkan saat build.
 
-Saat container start, tabel database dibuat atau disesuaikan otomatis (`prisma db push`). Data yang sudah ada tidak dihapus.
-
-### Cadangan data
-
-```bash
-docker compose stop
-docker run --rm -v temuhari_temuhari-data:/data -v "$PWD":/backup alpine \
-  tar czf /backup/temuhari-backup.tar.gz -C /data .
-docker compose start
-```
-
-## Jalankan di komputer sendiri (tanpa Docker)
+## Jalankan di komputer sendiri
 
 Yang dibutuhkan: Node.js 22 atau lebih baru.
 
 ```bash
-cp .env.example .env
+cp .env.example .env     # lalu isi nilainya
 npm install
-npm run db:push
+npx prisma migrate deploy
 npm run dev
 ```
 
 Buka `http://localhost:3000/admin`.
+
+## Docker (opsional)
+
+`Dockerfile` dan `docker-compose.yml` tetap tersedia, misalnya untuk VPS. Keduanya membaca nilai dari `.env` yang sama, sehingga database dan foto tetap di Supabase.
+
+```bash
+docker compose up -d --build
+```
+
+Untuk tunnel Cloudflare dari komputer sendiri, lihat [CLOUDFLARE.md](CLOUDFLARE.md).
 
 ## Cara pakai singkat
 
@@ -93,19 +96,19 @@ Buka `http://localhost:3000/admin`.
 ## Struktur singkat
 
 ```
-prisma/schema.prisma     model Invitation, Rsvp, Wish
-src/app/admin/           panel admin (login, daftar, ubah, hapus)
-src/app/[slug]/          halaman undangan tamu + server action RSVP dan ucapan
-src/lib/auth.ts          login admin dengan cookie bertanda tangan HMAC
-src/lib/invitation.ts    validasi dan format tanggal
-src/lib/uploads.ts       simpan dan validasi foto sampul (cek magic bytes)
-src/app/media/[name]/    menyajikan foto unggahan
-Dockerfile, docker-compose.yml
+prisma/schema.prisma        model Invitation, Rsvp, Wish
+prisma/migrations/          migrasi database (dijalankan saat deploy)
+src/app/admin/              panel admin (login, daftar, ubah, hapus)
+src/app/[slug]/             halaman undangan tamu + server action RSVP dan ucapan
+src/lib/auth.ts             login admin dengan cookie bertanda tangan HMAC
+src/lib/uploads.ts          validasi dan unggah foto ke Supabase Storage
+src/lib/invitation.ts       validasi dan format tanggal
 ```
 
 ## Catatan keamanan
 
-- Ganti `ADMIN_PASSWORD` dan `SESSION_SECRET` sebelum membuka situs ke publik.
+- Ganti `ADMIN_PASSWORD` dan `SESSION_SECRET` sebelum membagikan situs.
 - Mengganti `SESSION_SECRET` otomatis membatalkan semua sesi login.
-- Jangan commit file `.env`.
-- Form RSVP dan ucapan dibatasi panjang inputnya di server. Belum ada pembatasan laju (rate limit); jika situs ramai, tambahkan di reverse proxy.
+- `SUPABASE_SERVICE_ROLE_KEY` hanya boleh ada di server. Jangan commit file `.env`.
+- Tidak ada pembatasan laju (rate limit). Jika situs ramai, tambahkan di Vercel Firewall atau Cloudflare.
+- Foto sampul diunggah lewat server dan batasnya 4 MB, karena Vercel membatasi ukuran request sekitar 4,5 MB.

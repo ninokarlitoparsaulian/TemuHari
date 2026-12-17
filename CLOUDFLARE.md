@@ -64,6 +64,6 @@ docker compose --profile tunnel down
 ## Catatan
 
 - **Komputer harus menyala.** Jika mati atau tidur, situs tidak bisa diakses.
-- **Cadangan data.** Database dan foto ada di volume `temuhari-data`. Ikuti langkah cadangan di README.
+- **Data.** Database dan foto ada di Supabase, bukan di komputer ini, jadi tidak perlu cadangan volume. Pastikan `.env` berisi nilai Supabase.
 - **Tanpa domain.** Untuk uji coba cepat, jalankan `cloudflared tunnel --url http://localhost:3000` di komputer (perlu install cloudflared). Alamatnya acak dan berubah setiap kali dijalankan.
 - **Ketentuan layanan.** Cek ketentuan dan batas paket gratis Cloudflare di situs resminya sebelum dipakai untuk acara besar.

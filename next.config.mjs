@@ -3,8 +3,8 @@ const nextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   experimental: {
-    // Batas ukuran body untuk server action (form admin berisi foto, maks 5 MB).
-    serverActions: { bodySizeLimit: "6mb" },
+    // Batas ukuran body untuk server action (form admin berisi foto, maks 4 MB).
+    serverActions: { bodySizeLimit: "5mb" },
   },
 };
 

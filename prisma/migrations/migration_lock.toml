@@ -1,0 +1,2 @@
+# Harus tetap sama antar-environment
+provider = "postgresql"
