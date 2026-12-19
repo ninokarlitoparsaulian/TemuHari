@@ -15,6 +15,10 @@ const SAMPLE = {
   venue: "Gedung Serba Guna Melati",
   address: "Jl. Melati No. 12, Jakarta Selatan",
   mapsUrl: null,
+  adatTitle: "Mappacci",
+  adatEventAt: "2027-04-17T19:00",
+  adatVenue: "Rumah keluarga mempelai wanita",
+  adatNote: "Malam pacar dan doa bersama sebelum akad.",
   story: "Kami bertemu di sebuah toko buku pada suatu sore hujan. Dari obrolan kecil itu, perjalanan kami dimulai. Dengan restu keluarga, kami melangkah ke jenjang berikutnya.",
 };
 

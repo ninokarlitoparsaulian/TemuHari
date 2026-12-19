@@ -729,3 +729,7 @@ th {
 .theme-bugis .countdown-box span { color: #7a4a4f; }
 .theme-bugis .countdown-label { color: var(--gold); }
 .theme-bugis .wish-list p { color: var(--cream); }
+
+/* Angka hitung mundur harus gelap di kotak putih (tema marun dan bugis) */
+.theme-maroon .countdown-box strong,
+.theme-bugis .countdown-box strong { color: var(--ink); }

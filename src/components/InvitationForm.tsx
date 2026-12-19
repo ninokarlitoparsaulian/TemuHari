@@ -86,6 +86,27 @@ export function InvitationForm({ action, defaults = {}, submitLabel }: Props) {
       </fieldset>
 
       <fieldset>
+        <legend>Acara adat (opsional)</legend>
+        <p className="muted small">Kosongkan jika tidak ada acara adat. Contoh: Mappacci, Mappanre Temme.</p>
+        <label>
+          Nama acara adat
+          <input name="adatTitle" defaultValue={v("adatTitle")} placeholder="Mappacci" />
+        </label>
+        <label>
+          Tanggal dan jam acara adat (WIB)
+          <input type="datetime-local" name="adatEventAt" defaultValue={v("adatEventAt")} />
+        </label>
+        <label>
+          Tempat acara adat
+          <input name="adatVenue" defaultValue={v("adatVenue")} />
+        </label>
+        <label>
+          Catatan acara adat
+          <textarea name="adatNote" rows={2} defaultValue={v("adatNote")} />
+        </label>
+      </fieldset>
+
+      <fieldset>
         <legend>Acara</legend>
         <label>
           Tanggal dan jam (WIB)

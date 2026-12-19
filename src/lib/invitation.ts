@@ -28,6 +28,10 @@ export type InvitationInput = {
   story: string;
   coverImageUrl: string;
   theme: string;
+  adatTitle: string;
+  adatEventAt: string;
+  adatVenue: string;
+  adatNote: string;
 };
 
 export function readInvitationForm(formData: FormData): InvitationInput {
@@ -45,6 +49,10 @@ export function readInvitationForm(formData: FormData): InvitationInput {
     story: get("story"),
     coverImageUrl: get("coverImageUrl"),
     theme: get("theme") || "klasik",
+    adatTitle: get("adatTitle"),
+    adatEventAt: get("adatEventAt"),
+    adatVenue: get("adatVenue"),
+    adatNote: get("adatNote"),
   };
 }
 
@@ -76,6 +84,13 @@ export function validateInvitation(input: InvitationInput): string | null {
   }
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(input.eventAt)) {
     return "Format tanggal acara tidak valid.";
+  }
+  // Acara adat opsional. Jika diisi, tanggalnya harus valid.
+  if (input.adatEventAt && !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(input.adatEventAt)) {
+    return "Format tanggal acara adat tidak valid.";
+  }
+  if (input.adatTitle === "" && (input.adatEventAt || input.adatVenue || input.adatNote)) {
+    return "Isi nama acara adat jika ingin menampilkan acara adat.";
   }
   if (input.mapsUrl && !/^https:\/\//.test(input.mapsUrl)) {
     return "Link Google Maps harus diawali https://";

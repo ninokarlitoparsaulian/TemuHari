@@ -122,6 +122,10 @@ export default async function AdminInvitationPage({ params }: { params: Promise<
             story: inv.story ?? "",
             coverImageUrl: inv.coverImageUrl ?? "",
             theme: inv.theme,
+            adatTitle: inv.adatTitle ?? "",
+            adatEventAt: inv.adatEventAt ?? "",
+            adatVenue: inv.adatVenue ?? "",
+            adatNote: inv.adatNote ?? "",
           }}
         />
       </section>

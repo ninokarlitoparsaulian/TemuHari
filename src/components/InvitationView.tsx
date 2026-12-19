@@ -15,6 +15,10 @@ export type InvitationData = {
   story: string | null;
   coverImageUrl: string | null;
   theme: string;
+  adatTitle?: string | null;
+  adatEventAt?: string | null;
+  adatVenue?: string | null;
+  adatNote?: string | null;
   wishes: { id: string; guestName: string; message: string; createdAt: Date }[];
 };
 
@@ -59,6 +63,20 @@ export function InvitationView({ inv, guestName, slug }: Props) {
           <a className="btn" href={inv.mapsUrl} target="_blank" rel="noreferrer">Buka di Google Maps</a>
         )}
       </section>
+
+      {inv.adatTitle && (
+        <section className="card center">
+          <h2>{inv.adatTitle}</h2>
+          {inv.adatEventAt && (
+            <>
+              <p className="big">{formatEventAt(inv.adatEventAt).date}</p>
+              <p className="big">{formatEventAt(inv.adatEventAt).time}</p>
+            </>
+          )}
+          {inv.adatVenue && <p><strong>{inv.adatVenue}</strong></p>}
+          {inv.adatNote && <p className="muted">{inv.adatNote}</p>}
+        </section>
+      )}
 
       <section className="card center">
         <Countdown targetIso={`${inv.eventAt}:00+07:00`} label="Menuju hari bahagia kami" />

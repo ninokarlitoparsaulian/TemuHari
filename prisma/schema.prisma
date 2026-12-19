@@ -22,6 +22,10 @@ model Invitation {
   story         String?
   coverImageUrl String?
   theme         String   @default("klasik")
+  adatTitle     String?  // nama acara adat, misalnya Mappacci. Kosong berarti tidak ada acara adat.
+  adatEventAt   String?  // format datetime-local, opsional
+  adatVenue     String?
+  adatNote      String?
   createdAt     DateTime @default(now())
   rsvps         Rsvp[]
   wishes        Wish[]
