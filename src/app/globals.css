@@ -807,3 +807,33 @@ th {
 .theme-botanik .countdown-label { color: var(--gold); }
 .theme-botanik .wish-list p { color: var(--cream); }
 .theme-botanik .countdown-box strong { color: var(--ink); }
+
+/* Tata letak undangan Botanik: kutipan, timeline, dan navigasi melayang */
+.theme-botanik.bt-page { padding-bottom: 96px; }
+.theme-botanik .eyebrow { text-transform: uppercase; }
+.theme-botanik .center { text-align: center; }
+.theme-botanik .bt-amp { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.8rem; color: var(--gold); margin: 4px 0; }
+.theme-botanik .bt-quote p { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.15rem; line-height: 1.6; color: var(--cream); }
+.theme-botanik .bt-quote-src { font-style: normal !important; font-size: 0.85rem; color: var(--gold) !important; letter-spacing: 0.08em; }
+.theme-botanik .bt-btn-row { margin-top: 14px; }
+.theme-botanik .bt-timeline { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 2px solid var(--gold); text-align: left; }
+.theme-botanik .bt-timeline li { position: relative; margin: 0 0 20px; }
+.theme-botanik .bt-timeline li::before { content: ""; position: absolute; left: -29px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); }
+.theme-botanik .bt-timeline p { margin: 0; color: var(--cream); }
+.theme-botanik .bt-nav {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 4px;
+  padding: 6px 8px;
+  background: var(--card);
+  border: 1.5px solid var(--gold);
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(58, 33, 41, 0.3);
+  z-index: 50;
+}
+.theme-botanik .bt-nav a { color: var(--cream); text-decoration: none; font-size: 0.8rem; padding: 6px 12px; border-radius: 999px; }
+.theme-botanik .bt-nav a:hover,
+.theme-botanik .bt-nav a:focus-visible { background: rgba(217, 179, 108, 0.25); }

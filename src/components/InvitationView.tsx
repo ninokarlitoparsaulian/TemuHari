@@ -2,6 +2,7 @@ import { RsvpForm, WishForm } from "@/components/GuestForms";
 import { submitRsvpAction, submitWishAction } from "@/app/[slug]/actions";
 import { formatDateTime, formatEventAt } from "@/lib/invitation";
 import { Countdown } from "@/components/Countdown";
+import { BotanikInvitation } from "@/components/BotanikInvitation";
 
 export type InvitationData = {
   groomName: string;
@@ -31,6 +32,10 @@ type Props = {
 };
 
 export function InvitationView({ inv, guestName, slug }: Props) {
+  if (inv.theme === "botanik") {
+    return <BotanikInvitation inv={inv} guestName={guestName} slug={slug} />;
+  }
+
   const { date, time } = formatEventAt(inv.eventAt);
 
   return (
