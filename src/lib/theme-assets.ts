@@ -22,7 +22,16 @@ export type ThemeAssetMap = Partial<Record<ThemeAssetSlot, string>>;
 
 // Kunci = id tema di THEMES (src/lib/themes.ts). Isi path setelah file aset tersedia.
 // Contoh: klasik: { paperTexture: "/theme/ai/klasik/paper.webp" },
-export const THEME_ASSETS: Record<string, ThemeAssetMap> = {};
+export const THEME_ASSETS: Record<string, ThemeAssetMap> = {
+  "ivory-garden": {
+    paperTexture: "/theme/ai/ivory-garden/paperTexture.png",
+    decorBackground: "/theme/ai/ivory-garden/decorBackground.png",
+    batikPattern: "/theme/ai/ivory-garden/batikPattern.png",
+    floralIllustration: "/theme/ai/ivory-garden/floralIllustration.png",
+    ornamentFloral: "/theme/ai/ivory-garden/ornamentFloral.png",
+    weddingOrnament: "/theme/ai/ivory-garden/weddingOrnament.png",
+  },
+};
 
 export function themeAssetLayers(themeId: string | null | undefined): { slot: ThemeAssetSlot; src: string }[] {
   const assets = (themeId && THEME_ASSETS[themeId]) || {};
