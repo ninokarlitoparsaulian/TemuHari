@@ -3,6 +3,7 @@ import { submitRsvpAction, submitWishAction } from "@/app/[slug]/actions";
 import { formatDateTime, formatEventAt } from "@/lib/invitation";
 import { Countdown } from "@/components/Countdown";
 import { TEMPLATE_RENDERERS } from "@/components/templates";
+import { BotanikInvitation } from "@/components/BotanikInvitation";
 
 export type InvitationData = {
   groomName: string;
@@ -36,6 +37,9 @@ export function InvitationView({ inv, guestName, slug }: Props) {
   // Tema dengan layout khusus dirender lewat registry template.
   const CustomTemplate = TEMPLATE_RENDERERS[inv.theme];
   if (CustomTemplate) return <CustomTemplate inv={inv} guestName={guestName} slug={slug} />;
+  if (inv.theme === "botanik") {
+    return <BotanikInvitation inv={inv} guestName={guestName} slug={slug} />;
+  }
 
   const { date, time } = formatEventAt(inv.eventAt);
 

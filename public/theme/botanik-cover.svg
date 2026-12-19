@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3e6e8"/>
+      <stop offset="1" stop-color="#d9c2c8"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fb596"/>
+      <stop offset="1" stop-color="#5f7a5a"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <!-- bingkai oval ornamen -->
+  <ellipse cx="300" cy="400" rx="208" ry="300" fill="none" stroke="#8c5563" stroke-width="3"/>
+  <ellipse cx="300" cy="400" rx="196" ry="288" fill="none" stroke="#c9a25e" stroke-width="1.5"/>
+  <!-- daun sage di sisi kiri dan kanan -->
+  <g fill="url(#leaf)" opacity="0.9">
+    <ellipse cx="90" cy="250" rx="16" ry="58" transform="rotate(-30 90 250)"/>
+    <ellipse cx="120" cy="330" rx="14" ry="52" transform="rotate(-12 120 330)"/>
+    <ellipse cx="78" cy="420" rx="15" ry="55" transform="rotate(8 78 420)"/>
+    <ellipse cx="510" cy="250" rx="16" ry="58" transform="rotate(30 510 250)"/>
+    <ellipse cx="480" cy="330" rx="14" ry="52" transform="rotate(12 480 330)"/>
+    <ellipse cx="522" cy="420" rx="15" ry="55" transform="rotate(-8 522 420)"/>
+    <ellipse cx="110" cy="640" rx="18" ry="62" transform="rotate(-38 110 640)"/>
+    <ellipse cx="490" cy="640" rx="18" ry="62" transform="rotate(38 490 640)"/>
+  </g>
+  <!-- kelopak bunga di bagian bawah -->
+  <g fill="#c9919c" opacity="0.85">
+    <circle cx="240" cy="660" r="18"/><circle cx="262" cy="646" r="18"/><circle cx="276" cy="668" r="18"/><circle cx="250" cy="680" r="18"/>
+    <circle cx="360" cy="660" r="18"/><circle cx="338" cy="646" r="18"/><circle cx="324" cy="668" r="18"/><circle cx="350" cy="680" r="18"/>
+  </g>
+  <circle cx="300" cy="668" r="12" fill="#d9b36c"/>
+  <!-- teks cover -->
+  <text x="300" y="240" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#6b3a4a" letter-spacing="6">UNDANGAN PERNIKAHAN</text>
+  <text x="300" y="300" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="52" fill="#8c5563">Botanik</text>
+  <line x1="240" y1="330" x2="360" y2="330" stroke="#c9a25e" stroke-width="1.5"/>
+  <text x="300" y="400" text-anchor="middle" font-family="Georgia, serif" font-size="40" fill="#3a2129">Mempelai</text>
+  <text x="300" y="450" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="30" fill="#8c5563">&amp;</text>
+  <text x="300" y="500" text-anchor="middle" font-family="Georgia, serif" font-size="40" fill="#3a2129">Mempelai</text>
+</svg>
