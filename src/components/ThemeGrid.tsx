@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { activeThemes, formatRupiah, whatsappOrderUrl } from "@/lib/themes";
 
 export function ThemeGrid() {
@@ -19,13 +20,18 @@ export function ThemeGrid() {
                 <strong>{formatRupiah(t.price)}</strong>
                 <del>{formatRupiah(t.originalPrice)}</del>
               </div>
-              {href ? (
-                <a className="tm-btn tm-btn-dark tm-btn-sm" href={href} target="_blank" rel="noreferrer">
-                  Pesan via WhatsApp
-                </a>
-              ) : (
-                <span className="tm-muted">Nomor WhatsApp belum diatur</span>
-              )}
+              <div className="tm-card-actions">
+                <Link className="tm-btn tm-btn-light tm-btn-sm" href={`/demo/${t.id}`}>
+                  Lihat demo
+                </Link>
+                {href ? (
+                  <a className="tm-btn tm-btn-dark tm-btn-sm" href={href} target="_blank" rel="noreferrer">
+                    Pesan via WhatsApp
+                  </a>
+                ) : (
+                  <span className="tm-muted">Nomor WhatsApp belum diatur</span>
+                )}
+              </div>
             </div>
           </article>
         );

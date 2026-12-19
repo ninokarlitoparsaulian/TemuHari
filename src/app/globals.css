@@ -571,3 +571,17 @@ th {
   .tm-hero-image { height: 300px; }
   .tm-card-image { height: 240px; }
 }
+
+/* Tombol di kartu katalog: demo dan pesan */
+.tm-card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.tm .tm-btn-light { border: 1px solid #d9d7cb; }
+
+/* Bar demo di atas undangan contoh */
+.demo-bar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 10px 16px; background: #292b25; color: #f8f7f2; font: 14px/1.4 var(--sans, system-ui, sans-serif);
+}
+.demo-bar a { color: #f8f7f2; text-decoration: none; }
+.demo-bar strong { font-weight: 600; }
+.demo-bar-cta { background: #f8f7f2; color: #292b25 !important; padding: 6px 12px; border-radius: 999px; font-weight: 600; }

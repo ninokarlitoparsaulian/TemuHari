@@ -12,6 +12,7 @@ export const RESERVED_SLUGS = new Set([
   "robots.txt",
   "sitemap.xml",
   "katalog",
+  "demo",
 ]);
 
 export type InvitationInput = {

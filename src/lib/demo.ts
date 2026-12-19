@@ -1,0 +1,29 @@
+// Data contoh untuk halaman demo tema. Tidak disimpan di database, jadi tidak bisa diubah tamu.
+import type { InvitationData } from "@/components/InvitationView";
+import { THEMES, type Theme } from "@/lib/themes";
+
+const SAMPLE = {
+  groomName: "Rafi",
+  brideName: "Naya",
+  groomParents: "Bapak Hendra & Ibu Sari",
+  brideParents: "Bapak Yusuf & Ibu Lestari",
+  eventAt: "2027-04-18T09:00",
+  venue: "Gedung Serba Guna Melati",
+  address: "Jl. Melati No. 12, Jakarta Selatan",
+  mapsUrl: null,
+  story: "Kami bertemu di sebuah toko buku pada suatu sore hujan. Dari obrolan kecil itu, perjalanan kami dimulai. Dengan restu keluarga, kami melangkah ke jenjang berikutnya.",
+  coverImageUrl: null,
+};
+
+const SAMPLE_WISHES: InvitationData["wishes"] = [
+  { id: "w1", guestName: "Dita", message: "Selamat menempuh hidup baru, semoga selalu bahagia!", createdAt: new Date("2027-01-10T08:00:00Z") },
+  { id: "w2", guestName: "Bima", message: "Barakallah untuk kalian berdua. Sampai jumpa di hari bahagia!", createdAt: new Date("2027-01-12T10:30:00Z") },
+];
+
+export function getDemoTheme(id: string): Theme | undefined {
+  return THEMES.find((t) => t.id === id && t.active);
+}
+
+export function demoInvitation(theme: Theme): InvitationData {
+  return { ...SAMPLE, theme: theme.id, wishes: SAMPLE_WISHES };
+}
