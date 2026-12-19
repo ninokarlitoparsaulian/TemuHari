@@ -19,6 +19,7 @@ const SAMPLE = {
   adatEventAt: "2027-04-17T19:00",
   adatVenue: "Rumah keluarga mempelai wanita",
   adatNote: "Malam pacar dan doa bersama sebelum akad.",
+  giftInfo: "BCA 1234567890\na.n. Naya Lestari",
   story: "Kami bertemu di sebuah toko buku pada suatu sore hujan. Dari obrolan kecil itu, perjalanan kami dimulai. Dengan restu keluarga, kami melangkah ke jenjang berikutnya.",
 };
 

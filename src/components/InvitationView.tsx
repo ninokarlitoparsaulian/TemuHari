@@ -2,6 +2,7 @@ import { RsvpForm, WishForm } from "@/components/GuestForms";
 import { submitRsvpAction, submitWishAction } from "@/app/[slug]/actions";
 import { formatDateTime, formatEventAt } from "@/lib/invitation";
 import { Countdown } from "@/components/Countdown";
+import { TEMPLATE_RENDERERS } from "@/components/templates";
 
 export type InvitationData = {
   groomName: string;
@@ -21,6 +22,7 @@ export type InvitationData = {
   adatNote?: string | null;
   wishes: { id: string; guestName: string; message: string; createdAt: Date }[];
   photos?: { id: string; url: string }[];
+  giftInfo?: string | null;
 };
 
 type Props = {
@@ -31,6 +33,10 @@ type Props = {
 };
 
 export function InvitationView({ inv, guestName, slug }: Props) {
+  // Tema dengan layout khusus dirender lewat registry template.
+  const CustomTemplate = TEMPLATE_RENDERERS[inv.theme];
+  if (CustomTemplate) return <CustomTemplate inv={inv} guestName={guestName} slug={slug} />;
+
   const { date, time } = formatEventAt(inv.eventAt);
 
   return (

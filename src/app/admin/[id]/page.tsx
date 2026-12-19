@@ -128,6 +128,7 @@ export default async function AdminInvitationPage({ params }: { params: Promise<
             adatEventAt: inv.adatEventAt ?? "",
             adatVenue: inv.adatVenue ?? "",
             adatNote: inv.adatNote ?? "",
+            giftInfo: inv.giftInfo ?? "",
           }}
         />
       </section>

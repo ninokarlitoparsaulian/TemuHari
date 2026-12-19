@@ -86,6 +86,15 @@ export function InvitationForm({ action, defaults = {}, submitLabel }: Props) {
       </fieldset>
 
       <fieldset>
+        <legend>Hadiah digital (opsional)</legend>
+        <p className="muted small">Ditampilkan sebagai bagian hadiah di undangan. Kosongkan jika tidak perlu.</p>
+        <label>
+          Info hadiah
+          <textarea name="giftInfo" rows={3} maxLength={500} defaultValue={v("giftInfo")} placeholder={"BCA 1234567890\na.n. Naya Lestari"} />
+        </label>
+      </fieldset>
+
+      <fieldset>
         <legend>Acara adat (opsional)</legend>
         <p className="muted small">Kosongkan jika tidak ada acara adat. Contoh: Mappacci, Mappanre Temme.</p>
         <label>

@@ -15,17 +15,18 @@ model Invitation {
   groomParents  String
   brideName     String
   brideParents  String
-  eventAt       String   // format datetime-local: YYYY-MM-DDTHH:mm (waktu lokal acara)
+  eventAt       String // format datetime-local: YYYY-MM-DDTHH:mm (waktu lokal acara)
   venue         String
   address       String
   mapsUrl       String?
   story         String?
   coverImageUrl String?
   theme         String   @default("klasik")
-  adatTitle     String?  // nama acara adat, misalnya Mappacci. Kosong berarti tidak ada acara adat.
-  adatEventAt   String?  // format datetime-local, opsional
+  adatTitle     String? // nama acara adat, misalnya Mappacci. Kosong berarti tidak ada acara adat.
+  adatEventAt   String? // format datetime-local, opsional
   adatVenue     String?
   adatNote      String?
+  giftInfo      String? // info hadiah digital, misalnya nomor rekening dan nama penerima. Opsional.
   createdAt     DateTime @default(now())
   rsvps         Rsvp[]
   wishes        Wish[]

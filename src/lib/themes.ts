@@ -69,6 +69,16 @@ export const THEMES: Theme[] = [
     originalPrice: ORIGINAL_PRICE,
     active: true,
   },
+  {
+    id: "botanical",
+    name: "Botanical Romance",
+    style: "Botanikal · Romantis",
+    description: "Nuansa ivory dan sage dengan ornamen daun, foto dalam bingkai lengkung, dan tata letak editorial yang lembut.",
+    image: "/theme/botanical-cover.svg",
+    price: PRICE,
+    originalPrice: ORIGINAL_PRICE,
+    active: true,
+  },
 ];
 
 export const DEFAULT_THEME_ID = "klasik";

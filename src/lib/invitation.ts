@@ -32,6 +32,7 @@ export type InvitationInput = {
   adatEventAt: string;
   adatVenue: string;
   adatNote: string;
+  giftInfo: string;
 };
 
 export function readInvitationForm(formData: FormData): InvitationInput {
@@ -53,6 +54,7 @@ export function readInvitationForm(formData: FormData): InvitationInput {
     adatEventAt: get("adatEventAt"),
     adatVenue: get("adatVenue"),
     adatNote: get("adatNote"),
+    giftInfo: get("giftInfo"),
   };
 }
 
@@ -91,6 +93,9 @@ export function validateInvitation(input: InvitationInput): string | null {
   }
   if (input.adatTitle === "" && (input.adatEventAt || input.adatVenue || input.adatNote)) {
     return "Isi nama acara adat jika ingin menampilkan acara adat.";
+  }
+  if (input.giftInfo.length > 500) {
+    return "Info hadiah digital maksimal 500 karakter.";
   }
   if (input.mapsUrl && !/^https:\/\//.test(input.mapsUrl)) {
     return "Link Google Maps harus diawali https://";
