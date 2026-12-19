@@ -20,6 +20,7 @@ export type InvitationData = {
   adatVenue?: string | null;
   adatNote?: string | null;
   wishes: { id: string; guestName: string; message: string; createdAt: Date }[];
+  photos?: { id: string; url: string }[];
 };
 
 type Props = {
@@ -63,6 +64,19 @@ export function InvitationView({ inv, guestName, slug }: Props) {
           <a className="btn" href={inv.mapsUrl} target="_blank" rel="noreferrer">Buka di Google Maps</a>
         )}
       </section>
+
+      {inv.photos && inv.photos.length > 0 && (
+        <section className="card">
+          <h2>Galeri</h2>
+          <div className="gallery-grid">
+            {inv.photos.map((p) => (
+              // Foto dari storage eksternal, jadi tidak lewat optimasi next/image.
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={p.id} src={p.url} alt="Foto galeri" loading="lazy" />
+            ))}
+          </div>
+        </section>
+      )}
 
       {inv.adatTitle && (
         <section className="card center">

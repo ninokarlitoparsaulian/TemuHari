@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { deleteInvitationAction, updateInvitationAction } from "../actions";
+import { addPhotoAction, deleteInvitationAction, deletePhotoAction, updateInvitationAction } from "../actions";
+import { GalleryUpload } from "@/components/GalleryUpload";
 import { ConfirmDeleteButton } from "@/components/ConfirmDeleteButton";
 import { InvitationForm } from "@/components/InvitationForm";
 import { requireAdmin } from "@/lib/auth";
@@ -18,6 +19,7 @@ export default async function AdminInvitationPage({ params }: { params: Promise<
     include: {
       rsvps: { orderBy: { createdAt: "desc" } },
       wishes: { orderBy: { createdAt: "desc" } },
+      photos: { orderBy: { createdAt: "asc" } },
     },
   });
   if (!inv) notFound();
@@ -128,6 +130,29 @@ export default async function AdminInvitationPage({ params }: { params: Promise<
             adatNote: inv.adatNote ?? "",
           }}
         />
+      </section>
+
+      <section className="card">
+        <h2>Galeri foto ({inv.photos.length}/12)</h2>
+        <p className="muted small">Foto tampil sebagai galeri di undangan. Boleh dikosongkan.</p>
+        {inv.photos.length > 0 && (
+          <div className="photo-admin-grid">
+            {inv.photos.map((p) => (
+              <figure key={p.id}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={p.url} alt="Foto galeri" />
+                <form action={deletePhotoAction.bind(null, p.id)}>
+                  <button type="submit" className="btn danger">Hapus</button>
+                </form>
+              </figure>
+            ))}
+          </div>
+        )}
+        {inv.photos.length < 12 ? (
+          <GalleryUpload action={addPhotoAction.bind(null, inv.id)} />
+        ) : (
+          <p className="muted small">Galeri sudah penuh (maksimal 12 foto). Hapus foto untuk menambah.</p>
+        )}
       </section>
 
       <section className="card danger-zone">

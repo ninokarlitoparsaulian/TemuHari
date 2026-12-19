@@ -25,7 +25,10 @@ export default async function InvitationPage({ params, searchParams }: Props) {
 
   const inv = await db.invitation.findUnique({
     where: { slug },
-    include: { wishes: { orderBy: { createdAt: "desc" }, take: 50 } },
+    include: {
+      wishes: { orderBy: { createdAt: "desc" }, take: 50 },
+      photos: { orderBy: { createdAt: "asc" } },
+    },
   });
   if (!inv) notFound();
 

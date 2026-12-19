@@ -112,6 +112,55 @@ export async function updateInvitationAction(id: string, _prev: FormState, formD
   return { ok: true };
 }
 
+// Galeri: satu foto per permintaan agar tetap di bawah batas body Vercel.
+const MAX_PHOTOS = 12;
+
+export async function addPhotoAction(invitationId: string, _prev: FormState, formData: FormData): Promise<FormState> {
+  await requireAdmin();
+  const file = formData.get("photo");
+  if (!(file instanceof File) || file.size === 0) {
+    return { error: "Pilih foto terlebih dahulu." };
+  }
+  const inv = await db.invitation.findUnique({
+    where: { id: invitationId },
+    select: { slug: true, _count: { select: { photos: true } } },
+  });
+  if (!inv) return { error: "Undangan tidak ditemukan." };
+  if (inv._count.photos >= MAX_PHOTOS) {
+    return { error: `Galeri maksimal ${MAX_PHOTOS} foto.` };
+  }
+
+  let url: string;
+  try {
+    url = await saveCoverImage(file);
+  } catch (err) {
+    return { error: err instanceof Error ? err.message : "Foto gagal diunggah." };
+  }
+  try {
+    await db.photo.create({ data: { invitationId, url } });
+  } catch {
+    await removeCoverImage(url);
+    return { error: "Foto gagal disimpan. Coba lagi." };
+  }
+
+  revalidatePath(`/admin/${invitationId}`);
+  revalidatePath(`/${inv.slug}`);
+  return { ok: true };
+}
+
+export async function deletePhotoAction(photoId: string): Promise<void> {
+  await requireAdmin();
+  const photo = await db.photo.findUnique({
+    where: { id: photoId },
+    select: { url: true, invitation: { select: { id: true, slug: true } } },
+  });
+  if (!photo) return;
+  await db.photo.delete({ where: { id: photoId } });
+  await removeCoverImage(photo.url);
+  revalidatePath(`/admin/${photo.invitation.id}`);
+  revalidatePath(`/${photo.invitation.slug}`);
+}
+
 export async function deleteInvitationAction(id: string): Promise<void> {
   await requireAdmin();
   const existing = await db.invitation.findUnique({ where: { id }, select: { coverImageUrl: true } });

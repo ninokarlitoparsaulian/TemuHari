@@ -29,6 +29,17 @@ model Invitation {
   createdAt     DateTime @default(now())
   rsvps         Rsvp[]
   wishes        Wish[]
+  photos        Photo[]
+}
+
+model Photo {
+  id           String     @id @default(cuid())
+  invitationId String
+  invitation   Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+  url          String
+  createdAt    DateTime   @default(now())
+
+  @@index([invitationId])
 }
 
 model Rsvp {
