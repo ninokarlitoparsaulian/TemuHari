@@ -2,6 +2,7 @@ import { RsvpForm, WishForm } from "@/components/GuestForms";
 import { Countdown } from "@/components/Countdown";
 import { submitRsvpAction, submitWishAction } from "@/app/[slug]/actions";
 import { formatDateTime, formatEventAt } from "@/lib/invitation";
+import { ThemeAssets } from "@/components/ThemeAssets";
 import type { TemplateProps } from "./index";
 
 // Ornamen daun dibuat sebagai SVG sebaris: tidak ada file tambahan yang diunduh tamu.
@@ -39,6 +40,7 @@ export function BotanicalInvitation({ inv, guestName, slug }: TemplateProps) {
 
   return (
     <main className="invitation theme-botanical br">
+      <ThemeAssets theme="botanical" />
       <section className="br-cover" id="undangan">
         <Sprig className="br-sprig-cover-l" />
         <Sprig className="br-sprig-cover-r" flip />

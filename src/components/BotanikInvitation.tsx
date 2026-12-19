@@ -3,6 +3,7 @@ import { submitRsvpAction, submitWishAction } from "@/app/[slug]/actions";
 import { formatDateTime, formatEventAt } from "@/lib/invitation";
 import { Countdown } from "@/components/Countdown";
 import type { InvitationData } from "@/components/InvitationView";
+import { ThemeAssets } from "@/components/ThemeAssets";
 
 // Tata letak khusus tema Botanik: urutan section mengikuti undangan digital dengan
 // kutipan pembuka, bagian Akad dan Resepsi, galeri, cerita berbentuk timeline,
@@ -39,6 +40,7 @@ export function BotanikInvitation({ inv, guestName, slug }: Props) {
 
   return (
     <main className={`invitation theme-${inv.theme} bt-page`}>
+      <ThemeAssets theme={inv.theme} />
       <section className="hero">
         {inv.coverImageUrl && (
           // Foto dari URL eksternal, jadi tidak lewat optimasi next/image.
