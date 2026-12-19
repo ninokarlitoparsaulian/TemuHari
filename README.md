@@ -52,6 +52,7 @@ Tabel database dibuat dari folder `prisma/migrations/` (`0001_init`). Migrasi in
    | `SUPABASE_URL` | Project URL |
    | `SUPABASE_SERVICE_ROLE_KEY` | service_role key |
    | `SUPABASE_STORAGE_BUCKET` | `covers` |
+   | `DEMO_IMAGE_BASE_URL` | (opsional) URL publik bucket R2 untuk foto demo `demo-<tema>.jpg` |
    | `ADMIN_PASSWORD` | Password untuk masuk ke `/admin` |
    | `SESSION_SECRET` | String acak panjang. Buat dengan `openssl rand -hex 32` |
 
