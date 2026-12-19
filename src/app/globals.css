@@ -740,3 +740,70 @@ th {
 .photo-admin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin: 12px 0; }
 .photo-admin-grid figure { margin: 0; display: flex; flex-direction: column; gap: 6px; }
 .photo-admin-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px; display: block; }
+
+/* Tema Botanik Ornamen: mauve, daun sage, dan bingkai emas */
+.theme-botanik {
+  --bg: #f7f0ee;
+  --card: #6b3a4a;
+  --ink: #3a2129;
+  --muted: #ecd9de;
+  --accent: #8c5563;
+  --accent-ink: #fbf4f1;
+  --line: #c9a25e;
+  --gold: #d9b36c;
+  --cream: #f6ece6;
+  --sage: #7f9a78;
+}
+
+.theme-botanik .hero { padding-top: 40px; }
+.theme-botanik .hero h1 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 2.5rem;
+  color: var(--accent);
+}
+.theme-botanik .hero .amp { color: var(--gold); font-style: normal; }
+.theme-botanik .eyebrow {
+  font-family: Georgia, serif;
+  color: var(--sage);
+  letter-spacing: 0.25em;
+}
+.theme-botanik .cover {
+  max-height: 460px;
+  border-radius: 999px 999px 14px 14px / 300px 300px 14px 14px;
+  border: 4px solid var(--gold);
+  box-shadow: 0 10px 30px rgba(58, 33, 41, 0.25);
+}
+.theme-botanik .card {
+  color: var(--cream);
+  border: 1.5px solid var(--gold);
+  background-color: var(--card);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.08));
+  font-family: Georgia, "Times New Roman", serif;
+  border-radius: 18px;
+}
+.theme-botanik .card h2 {
+  color: var(--gold);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.theme-botanik .card .muted,
+.theme-botanik .card .small { color: var(--muted); }
+.theme-botanik .card strong { color: var(--cream); }
+.theme-botanik .big { color: var(--gold); }
+.theme-botanik .card .btn,
+.theme-botanik .card a.btn,
+.theme-botanik .open-btn {
+  background: var(--gold);
+  color: #3a2129;
+  border: 2px solid var(--gold);
+  font-weight: 600;
+  border-radius: 999px;
+}
+.theme-botanik .countdown-box { background: #fff; color: var(--ink); border-color: var(--gold); border-radius: 14px; }
+.theme-botanik .countdown-box span { color: var(--accent); }
+.theme-botanik .countdown-label { color: var(--gold); }
+.theme-botanik .wish-list p { color: var(--cream); }
+.theme-botanik .countdown-box strong { color: var(--ink); }

@@ -69,6 +69,16 @@ export const THEMES: Theme[] = [
     originalPrice: ORIGINAL_PRICE,
     active: true,
   },
+  {
+    id: "botanik",
+    name: "Botanik Ornamen",
+    style: "Tradisional · Botanical",
+    description: "Nuansa mauve lembut dengan daun sage dan bingkai oval emas. Cocok untuk akad dan resepsi di gedung atau outdoor.",
+    image: "/theme/botanik-cover.svg",
+    price: PRICE,
+    originalPrice: ORIGINAL_PRICE,
+    active: true,
+  },
 ];
 
 export const DEFAULT_THEME_ID = "klasik";
