@@ -74,6 +74,15 @@ export function InvitationForm({ action, defaults = {}, submitLabel }: Props) {
             ))}
           </select>
         </label>
+        <p className="muted small">
+          Lihat contoh tampilan:{" "}
+          {THEMES.filter((t) => t.active).map((t, i) => (
+            <span key={t.id}>
+              {i > 0 && " · "}
+              <a href={`/demo/${t.id}`} target="_blank" rel="noreferrer">{t.name}</a>
+            </span>
+          ))}
+        </p>
       </fieldset>
 
       <fieldset>

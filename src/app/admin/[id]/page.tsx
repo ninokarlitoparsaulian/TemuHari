@@ -37,6 +37,8 @@ export default async function AdminInvitationPage({ params }: { params: Promise<
       <p>
         Halaman tamu:{" "}
         <a href={`/${inv.slug}`} target="_blank" rel="noreferrer">/{inv.slug}</a>
+        {" · "}
+        <a href={`/demo/${inv.theme}`} target="_blank" rel="noreferrer">Lihat demo tema</a>
       </p>
 
       <section className="stats">

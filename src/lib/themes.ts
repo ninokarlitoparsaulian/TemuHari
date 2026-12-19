@@ -59,6 +59,16 @@ export const THEMES: Theme[] = [
     originalPrice: ORIGINAL_PRICE,
     active: true,
   },
+  {
+    id: "bugis",
+    name: "Bugis Lipa Sabbe",
+    style: "Adat Bugis · Elegan",
+    description: "Merah marun dengan motif belah ketupat emas khas kain lipa' sabbe. Cocok untuk akad dan resepsi adat Bugis.",
+    image: "/theme/bugis-cover.svg",
+    price: PRICE,
+    originalPrice: ORIGINAL_PRICE,
+    active: true,
+  },
 ];
 
 export const DEFAULT_THEME_ID = "klasik";

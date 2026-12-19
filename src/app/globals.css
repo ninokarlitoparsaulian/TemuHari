@@ -664,3 +664,68 @@ th {
 .theme-maroon .wish-list li { border-color: rgba(217, 179, 108, 0.4); }
 .theme-maroon .wish-list p { color: var(--cream); }
 .theme-maroon footer { color: var(--muted); }
+
+/* Tema Bugis Lipa' Sabbe: latar motif lipa' sabbe, kartu merah, aksen emas */
+.theme-bugis {
+  --bg: #f7ece4;
+  --card: #7a1418;
+  --ink: #3b0d10;
+  --muted: #ead3b8;
+  --accent: #8a1c20;
+  --accent-ink: #f8ecd9;
+  --line: #d4a64a;
+  --gold: #e6c270;
+  --cream: #f8ecd9;
+}
+
+.theme-bugis .hero { padding-top: 40px; }
+.theme-bugis .hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 2.4rem;
+  color: var(--accent);
+}
+.theme-bugis .hero .amp { color: var(--gold); font-style: normal; }
+.theme-bugis .eyebrow {
+  font-family: Georgia, serif;
+  color: var(--accent);
+  letter-spacing: 0.25em;
+}
+.theme-bugis .cover {
+  max-height: 460px;
+  border-radius: 14px;
+  border: 5px solid var(--gold);
+  box-shadow: 0 10px 30px rgba(59, 13, 16, 0.3);
+}
+.theme-bugis .card {
+  color: var(--cream);
+  border: 2px solid var(--gold);
+  background-color: var(--card);
+  background-image: url("/theme/bugis-pattern.svg");
+  background-size: 48px 48px;
+  background-blend-mode: multiply;
+  font-family: Georgia, "Times New Roman", serif;
+}
+.theme-bugis .card h2 {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+.theme-bugis .card .muted,
+.theme-bugis .card .small { color: var(--muted); }
+.theme-bugis .card strong { color: var(--cream); }
+.theme-bugis .big { color: var(--gold); }
+.theme-bugis .card .btn,
+.theme-bugis .card a.btn,
+.theme-bugis .open-btn {
+  background: var(--gold);
+  color: #3b0d10;
+  border: 2px solid var(--gold);
+  font-weight: 600;
+}
+.theme-bugis .countdown-box { background: #fff; color: var(--ink); border-color: var(--gold); }
+.theme-bugis .countdown-box span { color: #7a4a4f; }
+.theme-bugis .countdown-label { color: var(--gold); }
+.theme-bugis .wish-list p { color: var(--cream); }
