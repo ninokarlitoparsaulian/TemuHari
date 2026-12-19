@@ -80,6 +80,16 @@ export const THEMES: Theme[] = [
     active: true,
   },
   {
+    id: "ivory-garden",
+    name: "Ivory Garden",
+    style: "Botanikal · Ivory",
+    description: "Nuansa ivory dengan ornamen daun sage, bunga blush dan mauve, bingkai lengkung emas, serta tekstur kertas lembut.",
+    image: "/theme/ai/ivory-garden/cover.png",
+    price: PRICE,
+    originalPrice: ORIGINAL_PRICE,
+    active: true,
+  },
+  {
     id: "botanik",
     name: "Botanik Ornamen",
     style: "Tradisional · Botanical",

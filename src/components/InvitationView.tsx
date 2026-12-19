@@ -4,6 +4,7 @@ import { formatDateTime, formatEventAt } from "@/lib/invitation";
 import { Countdown } from "@/components/Countdown";
 import { TEMPLATE_RENDERERS } from "@/components/templates";
 import { BotanikInvitation } from "@/components/BotanikInvitation";
+import { ThemeAssets } from "@/components/ThemeAssets";
 
 export type InvitationData = {
   groomName: string;
@@ -45,6 +46,7 @@ export function InvitationView({ inv, guestName, slug }: Props) {
 
   return (
     <main className={`invitation theme-${inv.theme}`}>
+      <ThemeAssets theme={inv.theme} />
       <section className="hero">
         {inv.coverImageUrl && (
           // Foto dari URL eksternal, jadi tidak lewat optimasi next/image.

@@ -959,3 +959,19 @@ th {
 .theme-botanik .bt-nav a { color: var(--cream); text-decoration: none; font-size: 0.8rem; padding: 6px 12px; border-radius: 999px; }
 .theme-botanik .bt-nav a:hover,
 .theme-botanik .bt-nav a:focus-visible { background: rgba(217, 179, 108, 0.25); }
+
+/* Lapisan aset visual tema (dibuat AI, lihat docs/tema-ai-image-prompts.md).
+   Berada di belakang konten; teks dan form tetap dirender React. */
+.invitation { position: relative; isolation: isolate; }
+.theme-ai-layers { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.tal { position: absolute; inset: 0; background-repeat: no-repeat; background-position: center; background-size: cover; }
+.tal-paperTexture { opacity: 0.35; mix-blend-mode: multiply; background-repeat: repeat; background-size: 512px; }
+.tal-decorBackground { opacity: 0.25; }
+.tal-batikPattern { opacity: 0.12; background-repeat: repeat; background-size: 240px; }
+.tal-floralIllustration { background-position: top left; background-size: min(100vw, 520px) auto; }
+.tal-ornamentFloral { background-position: bottom center; background-size: min(90vw, 420px) auto; opacity: 0.8; }
+.theme-ivory-garden .card { background: rgba(255, 255, 255, 0.72); }
+.theme-ivory-garden .hero { background: transparent; }
+.theme-ivory-garden { background: transparent; }
+.theme-ivory-garden footer, .theme-ivory-garden .br-footer { position: relative; z-index: 1; background: none; padding-bottom: 200px; }
+.tal-weddingOrnament { background-position: top center; background-size: min(100vw, 640px) auto; opacity: 0.9; }
