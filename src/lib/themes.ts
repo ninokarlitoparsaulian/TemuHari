@@ -49,6 +49,16 @@ export const THEMES: Theme[] = [
     originalPrice: ORIGINAL_PRICE,
     active: true,
   },
+  {
+    id: "maroon",
+    name: "Royal Marun",
+    style: "Tradisional · Mewah",
+    description: "Nuansa marun dan rose dengan bingkai emas dan huruf kaligrafi. Cocok untuk akad dan resepsi adat.",
+    image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85",
+    price: PRICE,
+    originalPrice: ORIGINAL_PRICE,
+    active: true,
+  },
 ];
 
 export const DEFAULT_THEME_ID = "klasik";

@@ -1,6 +1,7 @@
 import { RsvpForm, WishForm } from "@/components/GuestForms";
 import { submitRsvpAction, submitWishAction } from "@/app/[slug]/actions";
 import { formatDateTime, formatEventAt } from "@/lib/invitation";
+import { Countdown } from "@/components/Countdown";
 
 export type InvitationData = {
   groomName: string;
@@ -40,6 +41,7 @@ export function InvitationView({ inv, guestName, slug }: Props) {
           {inv.groomName} <span className="amp">&amp;</span> {inv.brideName}
         </h1>
         {guestName && <p className="to">Kepada Yth. <strong>{guestName}</strong></p>}
+        <a className="btn open-btn" href="#isi">Buka Undangan</a>
       </section>
 
       <section className="card center">
@@ -47,7 +49,7 @@ export function InvitationView({ inv, guestName, slug }: Props) {
         <p className="muted">Putri dari {inv.brideParents}</p>
       </section>
 
-      <section className="card center">
+      <section className="card center" id="isi">
         <h2>Akad &amp; Resepsi</h2>
         <p className="big">{date}</p>
         <p className="big">{time}</p>
@@ -56,6 +58,10 @@ export function InvitationView({ inv, guestName, slug }: Props) {
         {inv.mapsUrl && (
           <a className="btn" href={inv.mapsUrl} target="_blank" rel="noreferrer">Buka di Google Maps</a>
         )}
+      </section>
+
+      <section className="card center">
+        <Countdown targetIso={`${inv.eventAt}:00+07:00`} label="Menuju hari bahagia kami" />
       </section>
 
       {inv.story && (
